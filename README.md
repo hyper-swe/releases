@@ -22,8 +22,10 @@ The HyperSWE app and CLI also provide:
 - Debt tab: code smells and technical debt, computed deterministically.
 - Production errors: `hyperswe trace` places the resolved frames of a
   traceback on the codemap.
-- Audited worktrees: each change runs in a separate audited worktree with
-  its history kept by `mgit`.
+- Audited worktrees: each change runs in a separate audited worktree. `mgit`
+  keeps the history of the commits made in that worktree with `mgit`, which
+  is how the loop commits. Files that exist only inside a sandbox are not
+  part of it.
 - Delete guard: `hyperswe init` installs a guard that refuses agent
   commands that delete a directory tree in one step.
 
@@ -31,7 +33,7 @@ The HyperSWE app and CLI also provide:
 
 You need:
 
-- macOS on Apple silicon or Linux on x86-64.
+- macOS on Apple silicon, Linux on x86-64 or Windows on x86-64.
 - `curl` and Git.
 - A coding agent that reads `CLAUDE.md` or `AGENTS.md`.
 - A reviewer that did not write the change: another session, model or
@@ -42,6 +44,11 @@ Choose one small change with a test you can run. The command examples below
 were checked with v0.2.0-beta-rc3.
 
 ## Install the suite
+
+The installer in step 1 is for macOS and Linux. On Windows, follow the
+Platforms and Windows sections of the
+[release notes](https://github.com/hyper-swe/releases/releases) instead of
+step 1, then continue with step 2.
 
 1. Run the installer:
 
@@ -59,8 +66,9 @@ were checked with v0.2.0-beta-rc3.
    hyperswe version
    ```
 
-The installer compares downloads with `checksums.txt` and separately
-reports whether it checked the signature. To select a release, set
+The installer verifies each download before it unpacks it: `hyperswe`
+against `checksums.txt`, and `mtix` and `mgit` against digests pinned in the
+installer. It separately reports whether it checked the signature. To select a release, set
 `HYPERSWE_RELEASE_TAG` for the installer process.
 
 ## Set up a repository
@@ -95,8 +103,7 @@ hyperswe init -no-rm-guard -no-wake
 ```
 
 Without a terminal, `init` installs the project delete guard by default
-unless you pass `-no-rm-guard`. These flags skip installing those settings;
-they do not remove settings already installed.
+unless you pass `-no-rm-guard`. These flags skip installing those settings.
 
 ## Review your first change
 
