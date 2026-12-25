@@ -34,23 +34,20 @@ The HyperSWE app and CLI also provide:
 You need:
 
 - macOS on Apple silicon, Linux on x86-64 or Windows on x86-64.
-- `curl` and Git.
+- Git. On macOS and Linux, `curl` too. On Windows, Git for Windows:
+  HyperSWE uses `git` and the shell that comes with it.
 - A coding agent that reads `CLAUDE.md` or `AGENTS.md`.
 - A reviewer that did not write the change: another session, model or
   person. In mode 2, you obtain the review; HyperSWE does not call the
   reviewer for you.
 
-Choose one small change with a test you can run. The command examples below
-were checked with v0.2.0-beta-rc3.
+Choose one small change with a test you can run.
 
 ## Install the suite
 
-The installer in step 1 is for macOS and Linux. On Windows, follow the
-Platforms and Windows sections of the
-[release notes](https://github.com/hyper-swe/releases/releases) instead of
-step 1, then continue with step 2.
+1. Run the installer for your system.
 
-1. Run the installer:
+   On macOS and Linux:
 
    ```sh
    curl -fsSL https://github.com/hyper-swe/releases/releases/latest/download/install.sh | sh
@@ -60,16 +57,35 @@ step 1, then continue with step 2.
    `$HOME/.local/bin` by default. It does not initialize repositories.
    Add that directory to your shell profile's `PATH` if needed.
 
+   On Windows on x86-64, open Windows PowerShell, not as administrator:
+
+   ```powershell
+   irm https://github.com/hyper-swe/releases/releases/latest/download/install.ps1 | iex
+   ```
+
+   It installs `hyperswe`, `mtix` and `mgit` in
+   `%LOCALAPPDATA%\Programs\HyperSWE\bin` and adds that folder to your
+   user `PATH`. If Git is missing, the installer offers to install Git for
+   Windows, or shows you where to get it. Windows may ask for your
+   permission. It does not initialize repositories. Open a new PowerShell
+   window before step 2.
+
 2. Check the installed build:
 
    ```sh
    hyperswe version
    ```
 
-The installer verifies each download before it unpacks it: `hyperswe`
+Each installer verifies each download before it unpacks it: `hyperswe`
 against `checksums.txt`, and `mtix` and `mgit` against digests pinned in the
-installer. It separately reports whether it checked the signature. To select a release, set
-`HYPERSWE_RELEASE_TAG` for the installer process.
+installer. It separately reports whether it checked the signature. On macOS
+and Linux, to select a release, set `HYPERSWE_RELEASE_TAG` for the installer
+process.
+
+Windows has no sandbox. Runs on Windows use audit-only mode: criteria and
+agents run on your machine, and HyperSWE records the run without isolating
+it. To install on Windows by hand, follow the Windows section of the
+[release notes](https://github.com/hyper-swe/releases/releases).
 
 ## Set up a repository
 
@@ -255,7 +271,7 @@ The [HyperSWE Beta Terms of Use](https://github.com/hyper-swe/releases/blob/main
 ## Find release information and help
 
 This repository carries release archives, signed checksums and the
-installer, not the HyperSWE core source. Each tag's release notes list its
+installers, not the HyperSWE core source. Each tag's release notes list its
 changes. Use `hyperswe version` to identify your installed build.
 
 Use `hyperswe help` to list commands and `hyperswe loop <verb> -h` to check
